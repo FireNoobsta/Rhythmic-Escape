@@ -1,12 +1,16 @@
-[gd_scene load_steps=4 format=3 uid="uid://cl7ojoip0krqq"]
+[gd_scene load_steps=6 format=3 uid="uid://cl7ojoip0krqq"]
 
+[ext_resource type="PackedScene" uid="uid://c6oxlijxr3j8n" path="res://Assets/Scenes/Player.tscn" id="1_qilka"]
 [ext_resource type="PackedScene" uid="uid://bymucb774yv8y" path="res://Assets/Scenes/audio_manager.tscn" id="1_wat1n"]
-[ext_resource type="Script" path="res://Assets/Scenes/bop_to_beat.gd" id="2_2vteq"]
+[ext_resource type="Script" path="res://Assets/Scripts/bop_to_beat.gd" id="2_2vteq"]
+[ext_resource type="PackedScene" uid="uid://cp0m7rinax42g" path="res://Assets/Scenes/Traps/pressure_plate_trap.tscn" id="3_suuiv"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_kwysg"]
 size = Vector2(50, 50)
 
 [node name="Game" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_qilka")]
 
 [node name="AudioManager" parent="." instance=ExtResource("1_wat1n")]
 unique_name_in_owner = true
@@ -14,6 +18,7 @@ unique_name_in_owner = true
 [node name="Camera2D" type="Camera2D" parent="."]
 
 [node name="Something" type="Node2D" parent="."]
+position = Vector2(-193, -97)
 script = ExtResource("2_2vteq")
 transformOffset = Vector2(0, -15)
 
@@ -27,8 +32,6 @@ transformOffset = Vector2(21, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Something2"]
 texture = SubResource("PlaceholderTexture2D_kwysg")
-script = ExtResource("2_2vteq")
-transformOffset = Vector2(0, 15)
 
 [node name="Something3" type="Node2D" parent="."]
 position = Vector2(-265, 57)
@@ -45,3 +48,6 @@ transformOffset = Vector2(0, 10)
 
 [node name="Sprite2D" type="Sprite2D" parent="Something4"]
 texture = SubResource("PlaceholderTexture2D_kwysg")
+
+[node name="Pressure_Plate_Trap" parent="." instance=ExtResource("3_suuiv")]
+position = Vector2(253, -127)

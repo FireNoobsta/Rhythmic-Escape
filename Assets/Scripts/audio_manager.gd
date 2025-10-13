@@ -1,7 +1,7 @@
 extends Node2D
 @onready var musicPlayer = $MusicPlayer
-var BPM = 120
-var initOffset = 0.0
+@export var BPM = 120.0
+@export var initOffset = 0.0
 
 var lastIntervalTime = 0
 var audioPosition = 0
