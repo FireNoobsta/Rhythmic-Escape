@@ -1,12 +1,16 @@
 [gd_scene load_steps=3 format=3 uid="uid://bymucb774yv8y"]
 
 [ext_resource type="Script" path="res://Assets/Scripts/audio_manager.gd" id="1_n76e5"]
-[ext_resource type="AudioStream" uid="uid://bq5dfbgrkduf3" path="res://Assets/Sounds/Metronome.wav" id="2_pk2id"]
+[ext_resource type="AudioStream" uid="uid://04bx5f3fm8v8" path="res://Assets/Sounds/game.wav" id="2_bls7x"]
 
 [node name="AudioManager" type="Node2D"]
 script = ExtResource("1_n76e5")
+BPM = 130.0
 
 [node name="MusicPlayer" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("2_pk2id")
+stream = ExtResource("2_bls7x")
 autoplay = true
+max_distance = 1e+06
+attenuation = 0.001
+panning_strength = 0.0
 bus = &"Music"

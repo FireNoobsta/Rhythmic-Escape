@@ -31,10 +31,12 @@ func DeployCrusher():
 	print("BAM!")
 
 func SteppedOnPlate(body):
-	print("click?")
-	audioPlayer.stream = CLICK
-	audioPlayer.play()
-	isActive = true
+	#print("click?")
+	if not isActive:
+		audioPlayer.stream = CLICK
+		audioPlayer.play()
+		isActive = true
+		modulate = modulate.darkened(0.4)
 
 func _on_body_entered(body):
 	SteppedOnPlate(body)
