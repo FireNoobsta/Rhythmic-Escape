@@ -10,7 +10,7 @@ var beat_methods : Array[Callable] = []
 
 
 func OnBeat():
-	print("beep " + str(currBeat))
+	#print("beep " + str(currBeat))
 	if not isActive:
 		return
 	
@@ -27,7 +27,7 @@ func OnFailure():
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Parry"):
-		print("wawa")
+		#print("wawa")
 		var isBeforeBeat = currBeat == parryBeat - 1
 		var isAfterBeat = currBeat == parryBeat
 		var error = audio_manager.beatError

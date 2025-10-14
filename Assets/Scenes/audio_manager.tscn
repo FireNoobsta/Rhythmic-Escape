@@ -9,3 +9,4 @@ script = ExtResource("1_n76e5")
 [node name="MusicPlayer" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("2_pk2id")
 autoplay = true
+bus = &"Music"
