@@ -7,7 +7,8 @@ var margin = 0.050
 var isActive = false
 @onready var audio_manager = %AudioManager
 var beat_methods : Array[Callable] = []
-
+var isParried = false
+var attemptedParry = false
 
 func OnBeat():
 	#print("beep " + str(currBeat))
@@ -17,25 +18,53 @@ func OnBeat():
 	if currBeat < beat_methods.size():
 		beat_methods[currBeat].call()
 	currBeat += 1
+	
+	if currBeat == parryBeat:
+		CheckIfMissedParry()
 
 func OnSuccess():
 	print("Successful parry! Error: " + str(audio_manager.beatError * 1000) + "ms")
+	attemptedParry = true
+	isParried = true
 	pass
 
 func OnFailure():
+	print("Failed parry! Error: " + str(audio_manager.beatError * 1000) + "ms")
+	attemptedParry = true
 	pass
+
+func CheckIfMissedParry():
+	audio_manager.just_missed_beat.connect(AfterParryWindow)
+	#await get_tree().create_timer(margin).timeout
+	#AfterParryWindow()
+
+func AfterParryWindow():
+	if audio_manager.just_missed_beat.is_connected(AfterParryWindow):
+		audio_manager.just_missed_beat.disconnect(AfterParryWindow)
+	if not isParried:
+		print("TRAPPED")
+	else:
+		print("PARRIED")
+	print("This is after the parry window, so the error should be 0.05. Error: " + str(audio_manager.beatError))
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Parry"):
 		#print("wawa")
+		if attemptedParry:
+			return
 		var isBeforeBeat = currBeat == parryBeat - 1
 		var isAfterBeat = currBeat == parryBeat
 		var error = audio_manager.beatError
 		var isSuccess = false
+		var isFailure = false
 		if isBeforeBeat:
 			isSuccess = (error <= 0) and (absf(error) < margin)
+			if not isSuccess:
+				isFailure = (error <= 0) and (absf(error) < 3 * margin)
 		elif isAfterBeat:
 			isSuccess = (error >= 0) and (absf(error) < margin)
+			if not isSuccess:
+				isFailure = (error >= 0) and (absf(error) < 3 * margin)
 		
 		if isBeforeBeat:
 			print("Error was " + str(error*1000) + "ms BEFORE")
@@ -44,6 +73,8 @@ func _input(event: InputEvent) -> void:
 		
 		if isSuccess:
 			OnSuccess()
+		elif isFailure:
+			OnFailure()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

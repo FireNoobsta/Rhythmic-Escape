@@ -6,6 +6,9 @@ const BEEP1 = preload("res://Assets/Sounds/alert.wav")
 const BEEP2 = preload("res://Assets/Sounds/important1.wav")
 
 @onready var audioPlayer := $AudioStreamPlayer2D
+@onready var trapBox := $TrapHitBox
+var playerHit = false
+var player : Player = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,20 +21,33 @@ func _ready() -> void:
 	beat_methods.append(DeployCrusher)
 
 func InitActivation():
-	print("Trap Active!")
+	#print("Trap Active!")
 	audioPlayer.stream = BEEP1
 	audioPlayer.play()
 
 func StartUpBeep():
-	print("Ding!")
+	#print("Ding!")
 	audioPlayer.stream = BEEP2
 	audioPlayer.play()
 
 func DeployCrusher():
 	print("BAM!")
+	trapBox.visible = true
+	trapBox.monitoring = true
 
-func SteppedOnPlate(body):
-	#print("click?")
+func EnteredTrap(body):
+	playerHit = true
+
+func AfterParryWindow():
+	super()
+	if (playerHit and !isParried):
+		print("HIT BY TRAP!")
+	elif (playerHit and isParried):
+		print("PARRIED THE TRAP")
+	else:
+		print("AVOIDED TRAP")
+
+func SteppedOnPlate(body: Player):
 	if not isActive:
 		audioPlayer.stream = CLICK
 		audioPlayer.play()
@@ -39,9 +55,13 @@ func SteppedOnPlate(body):
 		modulate = modulate.darkened(0.4)
 
 func _on_body_entered(body):
-	SteppedOnPlate(body)
+	if body is Player:
+		player = body
+		SteppedOnPlate(body)
 	
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+
+func _on_trap_hit_box_body_entered(body) -> void:
+	if body is Player:
+		print("Player hit trap!")
+		EnteredTrap(body)

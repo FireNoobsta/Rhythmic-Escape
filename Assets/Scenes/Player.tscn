@@ -21,10 +21,19 @@ position_smoothing_enabled = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer"]
+[node name="HealthLabel" type="RichTextLabel" parent="CanvasLayer"]
 offset_left = 15.0
 offset_top = 14.0
 offset_right = 316.0
 offset_bottom = 98.0
 theme_override_font_sizes/normal_font_size = 56
-text = "Health: "
+text = "Health: 3"
+
+[node name="ParryMeter" type="RichTextLabel" parent="CanvasLayer"]
+visible = false
+offset_left = 8.0
+offset_top = 95.0
+offset_right = 309.0
+offset_bottom = 179.0
+theme_override_font_sizes/normal_font_size = 56
+text = "Shields: 3"

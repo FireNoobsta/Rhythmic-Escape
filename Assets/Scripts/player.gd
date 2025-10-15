@@ -1,3 +1,4 @@
+class_name Player
 extends CharacterBody2D
 
 
@@ -6,6 +7,9 @@ var health : int = 3
 
 #const JUMP_VELOCITY = -400.0
 
+func TakeDamage():
+	health -= 1
+	print("Ouch!")
 
 func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
