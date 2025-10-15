@@ -4,8 +4,24 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 var health : int = 3
+var earlyJud := preload("res://Assets/Scenes/early_judgement.tscn")
+var lateJud := preload("res://Assets/Scenes/late_judgement.tscn")
+var perfectJud := preload("res://Assets/Scenes/perfect_judgement.tscn")
 
 #const JUMP_VELOCITY = -400.0
+
+func ShowJudgement(jud : PackedScene):
+	var spawnedNode = jud.instantiate()
+	add_child(spawnedNode)
+
+func ShowEarlyJudgement():
+	ShowJudgement(earlyJud)
+
+func ShowLateJudgement():
+	ShowJudgement(lateJud)
+
+func ShowPerfectJudegment():
+	ShowJudgement(perfectJud)
 
 func TakeDamage():
 	health -= 1

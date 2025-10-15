@@ -1,8 +1,9 @@
 extends Node2D
 @export var transformOffset := Vector2(0.0, -1.0)
-@onready var audio_manager = %AudioManager
+@export var scaleOffset := Vector2(1.0, 1.0)
+@onready var audio_manager = get_tree().get_first_node_in_group("audio_manager")
 @onready var initTransform = Transform2D(transform)
-@onready var BopTransform = initTransform.translated(transformOffset)
+@onready var BopTransform = initTransform.translated(transformOffset).scaled(scaleOffset)
 
 
 # Called when the node enters the scene tree for the first time.

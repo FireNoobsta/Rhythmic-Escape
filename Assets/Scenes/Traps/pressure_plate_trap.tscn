@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://cp0m7rinax42g"]
 
-[ext_resource type="Script" path="res://pressure_plate_trap.gd" id="1_5ulus"]
+[ext_resource type="Script" path="res://Assets/Scripts/pressure_plate_trap.gd" id="1_5ulus"]
 [ext_resource type="Texture2D" uid="uid://ckvj3kgdttq0r" path="res://Assets/Textures/Placeholders/Circle.png" id="2_0xn1n"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mopop"]

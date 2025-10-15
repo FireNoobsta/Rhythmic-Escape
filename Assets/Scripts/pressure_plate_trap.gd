@@ -8,7 +8,7 @@ const BEEP2 = preload("res://Assets/Sounds/important1.wav")
 @onready var audioPlayer := $AudioStreamPlayer2D
 @onready var trapBox := $TrapHitBox
 var playerHit = false
-var player : Player = null
+#var player : Player = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -56,7 +56,7 @@ func SteppedOnPlate(body: Player):
 
 func _on_body_entered(body):
 	if body is Player:
-		player = body
+		#player = body
 		SteppedOnPlate(body)
 	
 

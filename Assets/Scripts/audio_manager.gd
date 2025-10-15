@@ -17,7 +17,7 @@ signal just_missed_beat
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	add_to_group("audio_manager")
 
 func GetIntervalTime():
 	return intervalTime

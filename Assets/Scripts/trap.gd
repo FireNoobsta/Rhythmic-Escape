@@ -6,6 +6,7 @@ var parryBeat = -1
 var margin = 0.050
 var isActive = false
 @onready var audio_manager = %AudioManager
+@onready var player : Player = %Player
 var beat_methods : Array[Callable] = []
 var isParried = false
 var attemptedParry = false
@@ -26,12 +27,17 @@ func OnSuccess():
 	print("Successful parry! Error: " + str(audio_manager.beatError * 1000) + "ms")
 	attemptedParry = true
 	isParried = true
-	pass
+	player.ShowPerfectJudegment()
 
-func OnFailure():
-	print("Failed parry! Error: " + str(audio_manager.beatError * 1000) + "ms")
+func OnFailure(isEarly : bool):
+	#print("Failed parry! Error: " + str(audio_manager.beatError * 1000) + "ms")
 	attemptedParry = true
-	pass
+	if isEarly:
+		print("TOO EARLY! Error: " + str(audio_manager.beatError * 1000) + "ms")
+		player.ShowEarlyJudgement()
+	else:
+		print("TOO LATE! Error: " + str(audio_manager.beatError * 1000) + "ms")
+		player.ShowLateJudgement()
 
 func CheckIfMissedParry():
 	audio_manager.just_missed_beat.connect(AfterParryWindow)
@@ -57,24 +63,22 @@ func _input(event: InputEvent) -> void:
 		var error = audio_manager.beatError
 		var isSuccess = false
 		var isFailure = false
+		var isEarly = false
 		if isBeforeBeat:
 			isSuccess = (error <= 0) and (absf(error) < margin)
 			if not isSuccess:
 				isFailure = (error <= 0) and (absf(error) < 3 * margin)
+				isEarly = true
 		elif isAfterBeat:
 			isSuccess = (error >= 0) and (absf(error) < margin)
 			if not isSuccess:
 				isFailure = (error >= 0) and (absf(error) < 3 * margin)
-		
-		if isBeforeBeat:
-			print("Error was " + str(error*1000) + "ms BEFORE")
-		elif isAfterBeat:
-			print("Error was " + str(error*1000) + "ms AFTER")
+				isEarly = false
 		
 		if isSuccess:
 			OnSuccess()
 		elif isFailure:
-			OnFailure()
+			OnFailure(isEarly)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
