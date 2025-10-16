@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://Assets/Scripts/self_destruct.gd" id="1_8ausp"]
 
 [node name="Perfect Judgement" type="Node2D"]
+z_index = 7
 script = ExtResource("1_8ausp")
 
 [node name="Label" type="Label" parent="."]

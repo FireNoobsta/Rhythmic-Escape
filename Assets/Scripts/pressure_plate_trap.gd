@@ -31,7 +31,7 @@ func StartUpBeep():
 	audioPlayer.play()
 
 func DeployCrusher():
-	print("BAM!")
+	#print("BAM!")
 	trapBox.visible = true
 	trapBox.monitoring = true
 
@@ -42,6 +42,7 @@ func AfterParryWindow():
 	super()
 	if (playerHit and !isParried):
 		print("HIT BY TRAP!")
+		player.TakeDamage(1)
 	elif (playerHit and isParried):
 		print("PARRIED THE TRAP")
 	else:
@@ -58,7 +59,6 @@ func _on_body_entered(body):
 	if body is Player:
 		#player = body
 		SteppedOnPlate(body)
-	
 
 
 func _on_trap_hit_box_body_entered(body) -> void:
