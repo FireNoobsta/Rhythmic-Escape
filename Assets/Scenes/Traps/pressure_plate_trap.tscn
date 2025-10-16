@@ -17,6 +17,7 @@ colors = PackedColorArray(1, 0, 0, 0.635294, 1, 1, 1, 1)
 gradient = SubResource("Gradient_hnyqr")
 
 [node name="Pressure_Plate_Trap" type="Area2D"]
+z_index = -1
 monitorable = false
 script = ExtResource("1_5ulus")
 

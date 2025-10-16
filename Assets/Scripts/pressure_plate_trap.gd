@@ -41,12 +41,14 @@ func EnteredTrap(body):
 func AfterParryWindow():
 	super()
 	if (playerHit and !isParried):
-		print("HIT BY TRAP!")
+		#print("HIT BY TRAP!")
 		player.TakeDamage(1)
 	elif (playerHit and isParried):
-		print("PARRIED THE TRAP")
+		#print("PARRIED THE TRAP")
+		pass
 	else:
-		print("AVOIDED TRAP")
+		#print("AVOIDED TRAP")
+		pass
 
 func SteppedOnPlate(body: Player):
 	if not isActive:
@@ -63,5 +65,5 @@ func _on_body_entered(body):
 
 func _on_trap_hit_box_body_entered(body) -> void:
 	if body is Player:
-		print("Player hit trap!")
+		#print("Player hit trap!")
 		EnteredTrap(body)

@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://dweadvog2lpg"]
+
+[ext_resource type="Texture2D" uid="uid://f7ofacmuf7vb" path="res://Assets/Textures/LightMask.png" id="1_eqwh6"]
+
+[node name="LightMasker" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+self_modulate = Color(1, 1, 1, 0.996078)
+z_index = 6
+scale = Vector2(6, 6)
+texture = ExtResource("1_eqwh6")

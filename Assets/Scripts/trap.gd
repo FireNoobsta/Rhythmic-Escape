@@ -24,7 +24,7 @@ func OnBeat():
 		CheckIfMissedParry()
 
 func OnSuccess():
-	print("Successful parry! Error: " + str(audio_manager.beatError * 1000) + "ms")
+	#print("Successful parry! Error: " + str(audio_manager.beatError * 1000) + "ms")
 	attemptedParry = true
 	isParried = true
 	player.ShowPerfectJudegment()
@@ -48,10 +48,12 @@ func AfterParryWindow():
 	if audio_manager.just_missed_beat.is_connected(AfterParryWindow):
 		audio_manager.just_missed_beat.disconnect(AfterParryWindow)
 	if not isParried:
-		print("TRAPPED")
+		#print("TRAPPED")
+		pass
 	else:
-		print("PARRIED")
-	print("This is after the parry window, so the error should be 0.05. Error: " + str(audio_manager.beatError))
+		#print("PARRIED")
+		pass
+	#print("This is after the parry window, so the error should be 0.05. Error: " + str(audio_manager.beatError))
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Parry"):

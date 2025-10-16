@@ -8,8 +8,13 @@ var health : int = 3
 var earlyJud := preload("res://Assets/Scenes/early_judgement.tscn")
 var lateJud := preload("res://Assets/Scenes/late_judgement.tscn")
 var perfectJud := preload("res://Assets/Scenes/perfect_judgement.tscn")
+var lightMasker := preload("res://Assets/Scenes/LightMasker.tscn")
 
 #const JUMP_VELOCITY = -400.0
+
+func MaskLight():
+	var spawnedNode = lightMasker.instantiate()
+	add_child(spawnedNode)
 
 func ShowJudgement(jud : PackedScene):
 	var spawnedNode = jud.instantiate()
@@ -30,16 +35,14 @@ func UpdateHealthDisplay():
 func TakeDamage(amt : int):
 	health -= amt
 	UpdateHealthDisplay()
+	if health <= 0:
+		PlayerDeath()
 	#print("Ouch!")
 
-func _physics_process(delta: float) -> void:
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	#var direction := Input.get_axis("ui_left", "ui_right")
-	#if direction:
-	#	velocity.x = direction * SPEED
-	#else:
-	#	velocity.x = move_toward(velocity.x, 0, SPEED)
+func PlayerDeath():
+	print("Player Died")
+
+func _process(delta: float) -> void:
 	
 	velocity = Input.get_vector("Left", "Right", "Up", "Down") * SPEED
 	move_and_slide()

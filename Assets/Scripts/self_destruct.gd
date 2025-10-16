@@ -1,5 +1,5 @@
 extends Node2D
-@export var lifetime : float = 0.5
+@export var lifetime : float = 0.7
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
