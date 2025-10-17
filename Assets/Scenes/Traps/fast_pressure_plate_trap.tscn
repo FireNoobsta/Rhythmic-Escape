@@ -1,0 +1,62 @@
+[gd_scene load_steps=7 format=3 uid="uid://dmsqcn1326tbh"]
+
+[ext_resource type="Script" path="res://Assets/Scripts/fast_pressure_plate_trap.gd" id="1_23bd3"]
+[ext_resource type="Texture2D" uid="uid://ckvj3kgdttq0r" path="res://Assets/Textures/Placeholders/Circle.png" id="2_jmxuw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mopop"]
+radius = 21.2132
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uappa"]
+size = Vector2(220.5, 217.5)
+
+[sub_resource type="Gradient" id="Gradient_hnyqr"]
+offsets = PackedFloat32Array(0.993976, 1)
+colors = PackedColorArray(1, 0, 0, 0.635294, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3h3q2"]
+gradient = SubResource("Gradient_hnyqr")
+
+[node name="Pressure_Plate_Trap" type="Area2D"]
+z_index = -1
+monitorable = false
+script = ExtResource("1_23bd3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(0.666, 0.666)
+texture = ExtResource("2_jmxuw")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sprite2D"]
+self_modulate = Color(0, 0, 0, 1)
+scale = Vector2(0.709151, 0.709151)
+texture = ExtResource("2_jmxuw")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Sprite2D"]
+self_modulate = Color(1, 0, 0, 1)
+scale = Vector2(0.482254, 0.515556)
+texture = ExtResource("2_jmxuw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_mopop")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+volume_db = -1.919
+max_polyphony = 3
+bus = &"Cues"
+
+[node name="TrapHitBox" type="Area2D" parent="."]
+visible = false
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrapHitBox"]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_uappa")
+
+[node name="Sprite2D" type="Sprite2D" parent="TrapHitBox"]
+position = Vector2(2.5, 0.500004)
+scale = Vector2(3.39063, 3.45313)
+texture = SubResource("GradientTexture2D_3h3q2")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="TrapHitBox" to="." method="_on_trap_hit_box_body_entered"]

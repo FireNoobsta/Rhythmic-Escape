@@ -10,7 +10,7 @@ colors = PackedColorArray(0, 0, 0, 1, 1, 0, 0, 1)
 gradient = SubResource("Gradient_3s3cl")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lm7ki"]
-size = Vector2(6, 3242)
+size = Vector2(8.95522, 4937)
 
 [node name="DeathLaser" type="Area2D"]
 z_index = 7
@@ -19,11 +19,11 @@ script = ExtResource("1_amtj5")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(-2, -1)
 rotation = 1.5708
-scale = Vector2(12.6889, 16.4422)
+scale = Vector2(19.293, 25)
 texture = SubResource("GradientTexture1D_3gdoc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-2, -4)
+position = Vector2(-2, -1.5)
 scale = Vector2(2.68, 1)
 shape = SubResource("RectangleShape2D_lm7ki")
 

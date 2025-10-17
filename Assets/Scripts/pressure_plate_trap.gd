@@ -7,6 +7,7 @@ const BEEP2 = preload("res://Assets/Sounds/important1.wav")
 
 @onready var audioPlayer := $AudioStreamPlayer2D
 @onready var trapBox := $TrapHitBox
+@onready var plateSprite := $Sprite2D
 var playerHit = false
 #var player : Player = null
 
@@ -55,7 +56,8 @@ func SteppedOnPlate(body: Player):
 		audioPlayer.stream = CLICK
 		audioPlayer.play()
 		isActive = true
-		modulate = modulate.darkened(0.4)
+		plateSprite.modulate = plateSprite.modulate.darkened(0.4)
+		#modulate = modulate.darkened(0.4)
 
 func _on_body_entered(body):
 	if body is Player:
