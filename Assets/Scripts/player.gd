@@ -10,6 +10,7 @@ var lateJud := preload("res://Assets/Scenes/late_judgement.tscn")
 var perfectJud := preload("res://Assets/Scenes/perfect_judgement.tscn")
 var lightMasker := preload("res://Assets/Scenes/LightMasker.tscn")
 
+signal just_died
 #const JUMP_VELOCITY = -400.0
 
 func MaskLight():
@@ -41,6 +42,7 @@ func TakeDamage(amt : int):
 
 func PlayerDeath():
 	print("Player Died")
+	just_died.emit()
 
 func _process(delta: float) -> void:
 	

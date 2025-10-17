@@ -1,0 +1,39 @@
+[gd_scene load_steps=2 format=3 uid="uid://cfqv7v86f583c"]
+
+[ext_resource type="Script" path="res://Assets/Scripts/restart_button.gd" id="1_xgtcu"]
+
+[node name="GameOver" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+offset_left = 117.0
+offset_top = 122.0
+offset_right = 1059.0
+offset_bottom = 507.0
+
+[node name="RestartButton" type="Button" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 393.0
+offset_top = 261.0
+offset_right = 579.0
+offset_bottom = 333.0
+theme_override_font_sizes/font_size = 46
+text = "Restart
+"
+script = ExtResource("1_xgtcu")
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 289.0
+offset_top = 99.0
+offset_right = 650.0
+offset_bottom = 190.0
+theme_override_font_sizes/font_size = 66
+text = "GAMEOVER"

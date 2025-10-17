@@ -1,0 +1,86 @@
+[gd_scene load_steps=2 format=3 uid="uid://do4hyy88ayhqq"]
+
+[ext_resource type="Script" path="res://Assets/Scripts/volume_slider.gd" id="1_e2nx1"]
+
+[node name="PauseMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+offset_left = 117.0
+offset_top = 122.0
+offset_right = 1059.0
+offset_bottom = 507.0
+
+[node name="MasterVol" type="Label" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 54.0
+offset_right = 185.0
+offset_bottom = 77.0
+theme_override_font_sizes/font_size = 41
+text = "Master"
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/Panel/MasterVol"]
+layout_mode = 2
+offset_left = 226.0
+offset_top = 19.0
+offset_right = 528.0
+offset_bottom = 35.0
+value = 50.0
+script = ExtResource("1_e2nx1")
+
+[node name="MusicVol" type="Label" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 129.0
+offset_top = 120.0
+offset_right = 268.0
+offset_bottom = 177.0
+theme_override_font_sizes/font_size = 41
+text = "Music
+"
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/Panel/MusicVol"]
+layout_mode = 2
+offset_left = 226.0
+offset_top = 19.0
+offset_right = 528.0
+offset_bottom = 35.0
+value = 50.0
+script = ExtResource("1_e2nx1")
+audioBus = "Music"
+
+[node name="SFXVol" type="Label" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 129.0
+offset_top = 189.0
+offset_right = 268.0
+offset_bottom = 246.0
+theme_override_font_sizes/font_size = 41
+text = "SFX"
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/Panel/SFXVol"]
+layout_mode = 2
+offset_left = 226.0
+offset_top = 19.0
+offset_right = 528.0
+offset_bottom = 35.0
+value = 50.0
+script = ExtResource("1_e2nx1")
+audioBus = "Cues"
+
+[node name="ResumeButton" type="Button" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 410.0
+offset_top = 271.0
+offset_right = 596.0
+offset_bottom = 343.0
+theme_override_font_sizes/font_size = 46
+text = "Resume
+"

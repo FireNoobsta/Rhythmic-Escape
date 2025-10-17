@@ -5,8 +5,37 @@ extends Node2D
 @onready var mainDoor := $"../MainDoor"
 @onready var backDoor := $"../BackDoor"
 var laserScene := preload("res://Assets/Scenes/Traps/DeathLaser.tscn")
+var pauseScene := preload("res://Assets/Scenes/PauseMenu.tscn")
+var gameOverScene := preload("res://Assets/Scenes/GameOverScreen.tscn")
+var spawnedMenu : Control = null
 var cutsceneTriggered = false
 
+func _ready():
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	player.just_died.connect(GameOver)
+
+func PauseGame():
+	get_tree().paused = true
+	spawnedMenu = pauseScene.instantiate()
+	spawnedMenu.get_node("CanvasLayer/Panel/ResumeButton").pressed.connect(UnpauseGame)
+	add_child(spawnedMenu)
+
+func UnpauseGame():
+	get_tree().paused = false
+	if spawnedMenu != null:
+		spawnedMenu.queue_free()
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("Pause"):
+		if get_tree().paused:
+			UnpauseGame()
+		else:
+			PauseGame()
+
+func GameOver():
+	get_tree().paused = true
+	var spawnedNode = gameOverScene.instantiate()
+	add_child(spawnedNode)
 
 func StartUpLaser(_body):
 	if cutsceneTriggered:

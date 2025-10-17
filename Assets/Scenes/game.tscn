@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=4 uid="uid://cl7ojoip0krqq"]
+[gd_scene load_steps=18 format=4 uid="uid://cl7ojoip0krqq"]
 
 [ext_resource type="PackedScene" uid="uid://c6oxlijxr3j8n" path="res://Assets/Scenes/Player.tscn" id="1_qilka"]
 [ext_resource type="PackedScene" uid="uid://bymucb774yv8y" path="res://Assets/Scenes/audio_manager.tscn" id="1_wat1n"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dmsqcn1326tbh" path="res://Assets/Scenes/Traps/fast_pressure_plate_trap.tscn" id="10_hg511"]
 [ext_resource type="Texture2D" uid="uid://ckvj3kgdttq0r" path="res://Assets/Textures/Placeholders/Circle.png" id="10_t11ou"]
 [ext_resource type="Texture2D" uid="uid://bq8c0jpo8vauj" path="res://Assets/Textures/Placeholders/LightAtEnd.png" id="12_ahbtg"]
+[ext_resource type="Script" path="res://Assets/Scripts/end_game_trigger.gd" id="13_g746q"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_l5nfl"]
 radius = 24.5153
@@ -23,6 +24,9 @@ colors = PackedColorArray(1, 1, 1, 1)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_t530p"]
 gradient = SubResource("Gradient_q1pj5")
 fill_to = Vector2(0.0130435, 0.00434783)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h3ssi"]
+size = Vector2(419, 158)
 
 [node name="Game" type="Node2D"]
 
@@ -46,7 +50,7 @@ tile_set = ExtResource("5_5c7es")
 
 [node name="Player" parent="." instance=ExtResource("1_qilka")]
 unique_name_in_owner = true
-position = Vector2(-95, -18)
+position = Vector2(-185, 0)
 
 [node name="LightMasker" parent="Player" instance=ExtResource("6_4qrdh")]
 visible = false
@@ -658,6 +662,16 @@ position = Vector2(6430, 616)
 
 [node name="Pressure_Plate_Trap39" parent="." instance=ExtResource("10_hg511")]
 position = Vector2(6834, 605)
+
+[node name="EndGameTrigger" type="Area2D" parent="."]
+z_index = 10
+position = Vector2(15100, 751)
+monitorable = false
+script = ExtResource("13_g746q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndGameTrigger"]
+position = Vector2(115.5, 1)
+shape = SubResource("RectangleShape2D_h3ssi")
 
 [connection signal="body_entered" from="Pressure_Plate_Trap2" to="DoorToOpen" method="DelayedOpenDoor"]
 [connection signal="body_entered" from="Pressure_Plate_Trap2" to="DoorToClose" method="CloseDoor"]

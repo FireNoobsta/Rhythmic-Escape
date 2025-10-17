@@ -10,8 +10,8 @@ radius = 21.2132
 size = Vector2(220.5, 217.5)
 
 [sub_resource type="Gradient" id="Gradient_hnyqr"]
-offsets = PackedFloat32Array(0.993976, 1)
-colors = PackedColorArray(1, 0, 0, 0.635294, 1, 1, 1, 1)
+offsets = PackedFloat32Array(0.993976)
+colors = PackedColorArray(1, 0, 0, 0.635294)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_3h3q2"]
 gradient = SubResource("Gradient_hnyqr")
