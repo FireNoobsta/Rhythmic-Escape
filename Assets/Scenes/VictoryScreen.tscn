@@ -14,7 +14,7 @@ tile_map_data = PackedByteArray("AADu//b/AAAAAAAAAADu//f/AAAAAAAAAADu//j/AAAAAAA
 tile_set = ExtResource("2_o0cr5")
 
 [node name="TitleNode" type="Node2D" parent="."]
-position = Vector2(587, 158)
+position = Vector2(587, 101)
 
 [node name="TitleLabel" type="Label" parent="TitleNode"]
 anchors_preset = 8
@@ -37,9 +37,21 @@ horizontal_alignment = 1
 
 [node name="PlayButton" type="Button" parent="CanvasLayer"]
 offset_left = 440.0
-offset_top = 404.0
+offset_top = 500.0
 offset_right = 658.0
-offset_bottom = 495.0
+offset_bottom = 591.0
 theme_override_font_sizes/font_size = 60
 text = "Restart"
 script = ExtResource("4_2nxid")
+
+[node name="RichTextLabel" type="Label" parent="CanvasLayer"]
+offset_left = 237.0
+offset_top = 208.0
+offset_right = 885.0
+offset_bottom = 426.0
+theme_override_font_sizes/font_size = 36
+text = "Credits
+Programming & \"Art\" - FireNoobsta
+Music - Rise Kaiju
+SFX - dklon (opengameart.org)"
+horizontal_alignment = 1
